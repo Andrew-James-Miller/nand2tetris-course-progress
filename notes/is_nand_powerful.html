@@ -1,0 +1,137 @@
+<p>lecture 1, page 26
+
+<p>The material says any <i>Boolean</i> function can be realized using only <i class="highlight nand">Nand</i>. I don't quite understand it yet, but I know.
+
+<p>After working through the listed observations, it's confusing but, it checks out:
+
+<pre><code><code class="highlight not"><i>Not</i>(<var>a</var>)</code> == <code class="highlight nand not"><i>Nand</i>(<var>a</var>,<var>a</var>)</code></code>
+<code><code class="highlight and"><i>And</i>(<var>a</var>,<var>b</var>)</code> == <code class="highlight and"><i>Not</i>(<code class="highlight nand"<i>Nand</i>(<var>a</var>,<var>b</var>)</code>)</code></code>
+<code><code class="highlight or"><i>Or</i>(<var>a</var>,<var>b</var>)</code> == <code class="highlight or"><i>Not</i>(<i>And</i>(<i>Not</i>(<var>a</var>),<i>Not</i>(<var>b</var>)))</code></code></pre>
+
+<p>The text doesn't say, but I see that since <code><i>Not</i>(<var>a</var>)</code> is the same as <code><i>Nand</i>(<var>a</var>,<var>a</var>)</code>, then everything will be able to tranform into:
+
+<pre><code class="highlight and"><i>Nand</i>(<i>Nand</i>(<var>a</var>,<var>b</var>),<i>Nand</i>(<var>a</var>,<var>b</var>))</code>
+
+<code class="block_or_expanded"><code class="highlight or">Not(<code class="highlight and">And(<code class="highlight not z">Not(<var class="a_block_or_expanded">a</var>)</code>,<code class="highlight not x">Not(<var class="b_block_or_expanded">b</var>)</code>)</code>)</code>
+<var class="highlight not z">z</var> = <code class="highlight not z">Not(<var class="a_block_or_expanded">a</var>)</code> = <code class="highlight not z">Nand(<var class="a_block_or_expanded">a</var>,<var class="a_block_or_expanded">a</var>)</code>
+<var class="highlight not x">x</var> = <code class="highlight not x">Not(<var class="b_block_or_expanded">b</var>)</code> = <code class="highlight not x">Nand(<var class="b_block_or_expanded">b</var>,<var class="b_block_or_expanded">b</var>)</code>
+<var class="highlight and c">c</var> = <code class="highlight and c">And(<var class="z">z</var>,<var class="x">x</var>)</code> = <code class="highlight and c">Not(<var class="k">k</var>)</code> = <code class="highlight and c">Nand(<var class="k">k</var>,<var class="k">k</var>)</code>
+<var class="highlight or v">v</var> = <code class="highlight or v">Not(<var class="c">c</var>)</code> = <code class="highlight or v">Nand(<var class="c">c</var>,<var class="c">c</var>)</code>
+
+<var class="highlight nand k">k</var> = <code class="highlight nand k">Nand(<var class="highlight not z">z</var>,<var class="highlight not x">x</var>)</code></code>
+
+<code class="highlight or">Nand(Nand(Nand(Nand(a,a),Nand(b,b)),Nand(Nand(a,a),Nand(b,b))),Nand(Nand(Nand(a,a),Nand(b,b)),Nand(Nand(a,a),Nand(b,b))))</code></pre>
+
+<p>My head hurts.
+
+<p>Proof: Any <i>Boolean</i> function can be expressed as a <i>truth table</i>. Any <i>truth table</i> can be expressed as a <i>Boolean</i> function using only <i class="highlight not">Not</i>, <i class="highlight and">And</i>, and <i class="highlight or">Or</i> (synthesized as a <dfn><abbr title="Disjunctive Normal Form">DNF</abbr></dfn>, Disjunctive Normal Form). Combined with the above observations, Q.E.D.
+
+<table class="highlight nand">
+<caption><code><var>a</var> <i>Nand</i> <var>b</var></code></caption>
+<tr><th><var>a</var> <th><var>b</var> <th><code><i>Nand</i></code>
+<tr><td><samp><code>0</code></samp> <td><samp><code>0</code></samp> <td><samp><code>1</code></samp>
+<tr><td><samp><code>0</code></samp> <td><samp><code>1</code></samp> <td><samp><code>1</code></samp>
+<tr><td><samp><code>1</code></samp> <td><samp><code>0</code></samp> <td><samp><code>1</code></samp>
+<tr><td><samp><code>1</code></samp> <td><samp><code>1</code></samp> <td><samp><code>0</code></samp>
+</table>
+
+<table class="highlight and">
+<caption><code><var>a</var> <i>And</i> <var>b</var></code></caption>
+<tr><th><var>a</var> <th><var>b</var>  <th><code><i>And</i></code>
+<tr><td><samp><code>0</code></samp> <td><samp><code>0</code></samp> <td><samp><code>0</code></samp>
+<tr><td><samp><code>0</code></samp> <td><samp><code>1</code></samp> <td><samp><code>0</code></samp>
+<tr><td><samp><code>1</code></samp> <td><samp><code>0</code></samp> <td><samp><code>0</code></samp>
+<tr><td><samp><code>1</code></samp> <td><samp><code>1</code></samp> <td><samp><code>1</code></samp>
+</table>
+
+<table class="highlight or">
+<caption><code><var>a</var> <i>Or</i> <var>b</var></code></caption>
+<tr><th><var>a</var> <th><var>b</var>  <th><code><i>Or</i></code>
+<tr><td><samp><code>0</code></samp> <td><samp><code>0</code></samp> <td><samp><code>0</code></samp>
+<tr><td><samp><code>0</code></samp> <td><samp><code>1</code></samp> <td><samp><code>1</code></samp>
+<tr><td><samp><code>1</code></samp> <td><samp><code>0</code></samp> <td><samp><code>1</code></samp>
+<tr><td><samp><code>1</code></samp> <td><samp><code>1</code></samp> <td><samp><code>1</code></samp>
+</table>
+
+<table class="highlight not">
+<caption><code><i>Not</i>(<var>a</var>)</code></caption>
+<tr><th><var>a</var> <th><code><i>Not</i></code>
+<tr><td><samp><code>0</code></samp> <td><samp><code>1</code></samp>
+<tr><td><samp><code>1</code></samp> <td><samp><code>0</code></samp>
+</table>
+
+<style>table { border-collapse: collapse; text-align: center; } table, th, td { border: 1px solid black; }
+/* Ensure smooth transition for glow effect */
+.highlight {
+  transition: box-shadow 0.2s ease-in-out;
+}
+
+:root:has(.nand:hover) .nand {
+  box-shadow: 0 0 12px rgba(30, 136, 229, 0.7); /* Vibrant blue for nand */
+}
+
+:root:has(.and:hover) .and {
+  box-shadow: 0 0 12px rgba(56, 142, 60, 0.7); /* Rich green for and */
+}
+
+:root:has(.or:hover) .or {
+  box-shadow: 0 0 12px rgba(230, 81, 0, 0.7); /* Deep orange for or */
+}
+
+:root:has(.not:hover) .not {
+  box-shadow: 0 0 12px rgba(123, 31, 162, 0.7); /* Vivid purple for not */
+}
+
+:root:has(var.a_block_or_expanded:hover) var.a_block_or_expanded {
+  font-weight: bolder;
+}
+
+:root:has(var.b_block_or_expanded:hover) var.b_block_or_expanded {
+  font-weight: bolder;
+}
+
+:root:has(var.v:hover) var.v {
+  font-weight: bolder;
+}
+:root:has(.v:hover) .v {
+  text-shadow: 0 0 8px rgba(233, 30, 99, 0.8); /* Bright pink text glow for v */
+    background-color: rgba(233, 30, 99, 0.1); /* Subtle pink background */
+}
+
+/* `z` is a variable representing a specific *Not* *Boolean* function in the block_or_expanded block */
+:root:has(var.z:hover) var.z {
+  font-weight: bolder;
+}
+:root:has(.z:hover) .z {
+  text-shadow: 0 0 8px rgba(0, 121, 107, 0.8); /* Deep teal text glow for z */
+  background-color: rgba(0, 121, 107, 0.1); /* Subtle teal background */
+}
+
+:root:has(var.x:hover) var.x {
+  font-weight: bolder;
+}
+:root:has(.x:hover) .x {
+  text-shadow: 0 0 8px rgba(175, 180, 43, 0.8); /* Olive yellow text glow for x */
+  background-color: rgba(175, 180, 43, 0.1); /* Subtle yellow background */
+}
+
+:root:has(var.c:hover) var.c {
+  font-weight: bolder;
+}
+:root:has(.c:hover) .c {
+  text-shadow: 0 0 8px rgba(230, 73, 128, 0.8); /* Deep coral text glow for c */
+  background-color: rgba(230, 73, 128, 0.1); /* Subtle coral background */
+}
+
+:root:has(var.k:hover) var.k {
+  font-weight: bolder;
+}
+:root:has(.k:hover) .k {
+  text-shadow: 0 0 8px rgba(255, 143, 0, 0.8); /* Vivid amber text glow for k */
+  background-color: rgba(255, 143, 0, 0.1); /* Subtle amber background */
+}
+
+/*.block_or_expanded {
+  transition: drop-shadow 0.2s ease-in-out;
+}*/
+</style>
