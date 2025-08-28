@@ -1,0 +1,22 @@
+<!-- (c) Copyright 2025 Andrew J. Miller. All rights reserved. -->
+<!-- <meta http-equiv="refresh" content="1"> -->
+<style>
+:root:has(var.block_0_a:hover) var.block_0_a { font-weight: bolder; }
+:root:has(var.block_1_a:hover) var.block_1_a { font-weight: bolder; }
+:root:has(var.block_1_b:hover) var.block_1_b { font-weight: bolder; }
+:root:has(var.block_2_a:hover) var.block_2_a { font-weight: bolder; }
+:root:has(var.block_2_b:hover) var.block_2_b { font-weight: bolder; }
+:root:has(code.semantic_nand:hover) code.semantic_nand { font-weight: bolder; color: rgba(30, 136, 229, 0.7); /* Vibrant blue for Nand. */ }
+
+:root:has(code.semantic_not:hover) code.semantic_not { font-weight: bolder; color: rgba(123, 31, 162, 0.7); /* Vivid purple for Not. */ }
+:root:has(code.not_expanded:hover) code.not_expanded { text-decoration: underline rgba(123, 31, 162, 0.7); }
+
+:root:has(code.semantic_and:hover) code.semantic_and { font-weight: bolder; color: rgba(56, 142, 60, 0.7); /* Rich green for And. */ }
+:root:has(code.and_expanded:hover) code.and_expanded { text-decoration: underline rgba(56, 142, 60, 0.7); }
+
+:root:has(code.semantic_or:hover) code.semantic_or { font-weight: bolder; color: rgba(230, 81, 0, 0.7); /* Deep orange for Or. */ }
+:root:has(code.or_expanded:hover) code.or_expanded { text-decoration: underline rgba(230, 81, 0, 0.7); }
+</style>
+<pre><code class="not_expanded"><code class="semantic_not">Not(</code><var class="block_0_a">a</var><code class="semantic_not">)</code></code> == <code class="not_expanded"><code class="semantic_nand">Nand(</code><var class="block_0_a">a</var><code class="semantic_nand">,</code><var class="block_0_a">a</var><code class="semantic_nand">)</code></code></pre>
+<pre><code class="and_expanded"><code class="semantic_and">And(</code><var class="block_1_a">a</var><code class="semantic_and">,</code><var class="block_1_b">b</var><code class="semantic_and">)</code></code> == <code class="and_expanded"><code class="semantic_not">Not(</code><code class="semantic_nand">Nand(</code><var class="block_1_a">a</var><code class="semantic_nand">,</code><var class="block_1_b">b</var><code class="semantic_nand">)</code><code class="semantic_not">)</code></code></pre>
+<pre><code class="or_expanded"><code class="semantic_or">Or(</code><var class="block_2_a">a</var><code class="semantic_or">,</code><var class="block_2_b">b</var><code class="semantic_or">)</code></code> == <code class="or_expanded"><code class="semantic_not">Not(</code><code class="semantic_and">And(</code><code class="semantic_not">Not(</code><var class="block_2_a">a</var><code class="semantic_not">)</code><code class="semantic_and">,</code><code class="semantic_not">Not(</code><var class="block_2_b">b</var><code class="semantic_not">)</code><code class="semantic_and">)</code><code class="semantic_not">)</code></code></pre>
